@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders - HosProcure</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: #0F172A;
+            color: #F1F5F9;
+        }
+        
+        .navbar {
+            background-color: #1E293B;
+            border-bottom: 1px solid #334155;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: #94A3B8;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: #10B981;
+            background-color: rgba(16, 185, 129, 0.1);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+        
+        h1 { font-size: 32px; font-weight: 700; margin-bottom: 24px; }
+        
+        .order-card {
+            background-color: #1E293B;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            transition: all 0.2s;
+        }
+        
+        .order-card:hover {
+            border-color: #10B981;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.1);
+        }
+        
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .order-id {
+            font-size: 14px;
+            font-weight: 700;
+            color: #10B981;
+        }
+        
+        .order-status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background-color: rgba(245, 158, 11, 0.2);
+            color: #FCD34D;
+        }
+        
+        .status-confirmed {
+            background-color: rgba(6, 182, 212, 0.2);
+            color: #67E8F9;
+        }
+        
+        .status-delivered {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: #86EFAC;
+        }
+        
+        .order-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            font-size: 13px;
+            color: #CBD5E1;
+        }
+        
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .info-label {
+            color: #94A3B8;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        
+        .info-value {
+            color: #F1F5F9;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div style="display: flex; gap: 24px;">
+            <a href="/" class="nav-link">← Dashboard</a>
+            <a href="/shop.html" class="nav-link">🛒 Shop</a>
+            <a href="/upload-supplier.html" class="nav-link" style="color: #10B981;">📤 Upload</a>
+        </div>
+        <div style="font-weight: 700;">Orders</div>
+    </div>
+
+    <div class="container">
+        <h1>Recent Orders</h1>
+        
+        <div class="order-card">
+            <div class="order-header">
+                <span class="order-id">Order #ORD-2026-0001</span>
+                <span class="order-status status-delivered">Delivered</span>
+            </div>
+            <div class="order-info">
+                <div class="info-item">
+                    <span class="info-label">Supplier</span>
+                    <span class="info-value">Fresh Produce Co</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Items</span>
+                    <span class="info-value">12 products</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Total</span>
+                    <span class="info-value">R3,450</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Date</span>
+                    <span class="info-value">2026-02-10</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="order-card">
+            <div class="order-header">
+                <span class="order-id">Order #ORD-2026-0002</span>
+                <span class="order-status status-confirmed">Confirmed</span>
+            </div>
+            <div class="order-info">
+                <div class="info-item">
+                    <span class="info-label">Supplier</span>
+                    <span class="info-value">Metro Wholesale</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Items</span>
+                    <span class="info-value">8 products</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Total</span>
+                    <span class="info-value">R2,120</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Date</span>
+                    <span class="info-value">2026-02-09</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="order-card">
+            <div class="order-header">
+                <span class="order-id">Order #ORD-2026-0003</span>
+                <span class="order-status status-pending">Pending</span>
+            </div>
+            <div class="order-info">
+                <div class="info-item">
+                    <span class="info-label">Supplier</span>
+                    <span class="info-value">ABC Beverages</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Items</span>
+                    <span class="info-value">5 products</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Total</span>
+                    <span class="info-value">R1,890</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Date</span>
+                    <span class="info-value">2026-02-08</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="order-card">
+            <div class="order-header">
+                <span class="order-id">Order #ORD-2026-0004</span>
+                <span class="order-status status-delivered">Delivered</span>
+            </div>
+            <div class="order-info">
+                <div class="info-item">
+                    <span class="info-label">Supplier</span>
+                    <span class="info-value">Dairy Fresh</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Items</span>
+                    <span class="info-value">3 products</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Total</span>
+                    <span class="info-value">R890</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Date</span>
+                    <span class="info-value">2026-02-07</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suppliers - HosProcure</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: #0F172A;
+            color: #F1F5F9;
+        }
+        
+        .navbar {
+            background-color: #1E293B;
+            border-bottom: 1px solid #334155;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: #94A3B8;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: #10B981;
+            background-color: rgba(16, 185, 129, 0.1);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+        
+        h1 { font-size: 32px; font-weight: 700; margin-bottom: 24px; }
+        
+        .suppliers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        
+        .supplier-card {
+            background-color: #1E293B;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.2s;
+        }
+        
+        .supplier-card:hover {
+            border-color: #10B981;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.1);
+        }
+        
+        .supplier-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #10B981;
+        }
+        
+        .supplier-info {
+            font-size: 13px;
+            color: #CBD5E1;
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+        
+        .supplier-stats {
+            background-color: #0F172A;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 12px;
+            font-size: 12px;
+        }
+        
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            color: #94A3B8;
+        }
+        
+        .stat-row span:last-child {
+            color: #10B981;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div style="display: flex; gap: 24px;">
+            <a href="/" class="nav-link">← Dashboard</a>
+            <a href="/shop.html" class="nav-link">🛒 Shop</a>
+            <a href="/upload-supplier.html" class="nav-link" style="color: #10B981;">📤 Upload</a>
+        </div>
+        <div style="font-weight: 700;">Suppliers</div>
+    </div>
+
+    <div class="container">
+        <h1>Active Suppliers</h1>
+        <div class="suppliers-grid">
+            <div class="supplier-card">
+                <div class="supplier-name">Fresh Produce Co</div>
+                <div class="supplier-info">
+                    📍 123 Market Street, Cape Town<br>
+                    📞 (021) 555-0123<br>
+                    ✉️ orders@freshproduce.co.za<br>
+                    🌐 www.freshproduce.co.za
+                </div>
+                <div class="supplier-stats">
+                    <div class="stat-row"><span>Total Orders:</span><span>28</span></div>
+                    <div class="stat-row"><span>Products:</span><span>45</span></div>
+                    <div class="stat-row"><span>Avg Rating:</span><span>4.8/5</span></div>
+                </div>
+            </div>
+
+            <div class="supplier-card">
+                <div class="supplier-name">Metro Wholesale</div>
+                <div class="supplier-info">
+                    📍 456 Business Blvd, Cape Town<br>
+                    📞 (021) 555-0456<br>
+                    ✉️ sales@metrowholesale.co.za<br>
+                    🌐 www.metrowholesale.co.za
+                </div>
+                <div class="supplier-stats">
+                    <div class="stat-row"><span>Total Orders:</span><span>24</span></div>
+                    <div class="stat-row"><span>Products:</span><span>62</span></div>
+                    <div class="stat-row"><span>Avg Rating:</span><span>4.6/5</span></div>
+                </div>
+            </div>
+
+            <div class="supplier-card">
+                <div class="supplier-name">Dairy Fresh</div>
+                <div class="supplier-info">
+                    📍 789 Dairy Lane, Stellenbosch<br>
+                    📞 (021) 555-0789<br>
+                    ✉️ info@dairyfresh.co.za<br>
+                    🌐 www.dairyfresh.co.za
+                </div>
+                <div class="supplier-stats">
+                    <div class="stat-row"><span>Total Orders:</span><span>18</span></div>
+                    <div class="stat-row"><span>Products:</span><span>28</span></div>
+                    <div class="stat-row"><span>Avg Rating:</span><span>4.9/5</span></div>
+                </div>
+            </div>
+
+            <div class="supplier-card">
+                <div class="supplier-name">ABC Beverages</div>
+                <div class="supplier-info">
+                    📍 321 Beverage Way, Bellville<br>
+                    📞 (021) 555-0321<br>
+                    ✉️ contact@abcbeverages.co.za<br>
+                    🌐 www.abcbeverages.co.za
+                </div>
+                <div class="supplier-stats">
+                    <div class="stat-row"><span>Total Orders:</span><span>15</span></div>
+                    <div class="stat-row"><span>Products:</span><span>35</span></div>
+                    <div class="stat-row"><span>Avg Rating:</span><span>4.4/5</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

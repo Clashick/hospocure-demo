@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HosProcure Shop - Marketplace</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: #0F172A;
+            color: #F1F5F9;
+        }
+        
+        /* Top Navigation */
+        .navbar {
+            background-color: #1E293B;
+            border-bottom: 1px solid #334155;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+        
+        .nav-link {
+            color: #94A3B8;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: #10B981;
+        }
+        
+        .search-bar {
+            flex: 1;
+            max-width: 400px;
+            margin: 0 32px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 10px 16px;
+            background-color: #0F172A;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: #F1F5F9;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #10B981;
+        }
+        
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 20px;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #EF4444;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        
+        /* Main Layout */
+        .main-container {
+            display: flex;
+            min-height: calc(100vh - 56px);
+        }
+        
+        /* Left Sidebar - Filters */
+        .sidebar {
+            width: 240px;
+            background-color: #1E293B;
+            border-right: 1px solid #334155;
+            padding: 24px;
+            overflow-y: auto;
+            max-height: calc(100vh - 56px);
+        }
+        
+        .filter-section {
+            margin-bottom: 24px;
+        }
+        
+        .filter-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #10B981;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+        
+        .filter-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+        
+        .filter-checkbox {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            accent-color: #10B981;
+        }
+        
+        .filter-label {
+            font-size: 13px;
+            color: #CBD5E1;
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        .price-slider {
+            width: 100%;
+            cursor: pointer;
+            accent-color: #10B981;
+        }
+        
+        .price-range-display {
+            font-size: 12px;
+            color: #94A3B8;
+            margin-top: 8px;
+        }
+        
+        /* Center - Products */
+        .products-section {
+            flex: 1;
+            padding: 32px;
+            overflow-y: auto;
+            max-height: calc(100vh - 56px);
+        }
+        
+        .products-header {
+            margin-bottom: 24px;
+        }
+        
+        .products-header h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .products-count {
+            font-size: 14px;
+            color: #94A3B8;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 16px;
+        }
+        
+        .product-card {
+            background-color: #1E293B;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .product-card:hover {
+            border-color: #10B981;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.1);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(135deg, #334155, #475569);
+            border-radius: 8px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+        
+        .product-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #F1F5F9;
+            margin-bottom: 4px;
+        }
+        
+        .product-supplier {
+            font-size: 12px;
+            color: #94A3B8;
+            margin-bottom: 8px;
+        }
+        
+        .product-price {
+            font-size: 16px;
+            font-weight: 700;
+            color: #10B981;
+            margin-bottom: 12px;
+        }
+        
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 8px;
+            background-color: #10B981;
+            color: #0F172A;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .add-to-cart-btn:hover {
+            background-color: #059669;
+        }
+        
+        /* Right Sidebar - Cart */
+        .cart-sidebar {
+            width: 320px;
+            background-color: #1E293B;
+            border-left: 1px solid #334155;
+            padding: 24px;
+            overflow-y: auto;
+            max-height: calc(100vh - 56px);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cart-header {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 12px;
+        }
+        
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 16px;
+        }
+        
+        .cart-item {
+            background-color: #0F172A;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 8px;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .cart-item-info {
+            flex: 1;
+        }
+        
+        .cart-item-name {
+            color: #F1F5F9;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .cart-item-supplier {
+            color: #94A3B8;
+            font-size: 11px;
+            margin-bottom: 4px;
+        }
+        
+        .cart-item-price {
+            color: #10B981;
+            font-weight: 600;
+        }
+        
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: #EF4444;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        
+        .cart-item-remove:hover {
+            background-color: #475569;
+        }
+        
+        .cart-summary {
+            border-top: 1px solid #334155;
+            padding-top: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+        
+        .summary-row.total {
+            font-weight: 700;
+            color: #10B981;
+            font-size: 14px;
+            border-top: 1px solid #334155;
+            padding-top: 8px;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #10B981;
+            color: #0F172A;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .checkout-btn:hover {
+            background-color: #059669;
+        }
+        
+        .checkout-btn:disabled {
+            background-color: #64748B;
+            cursor: not-allowed;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            color: #94A3B8;
+            padding: 20px;
+            font-size: 13px;
+        }
+        
+        @media (max-width: 1024px) {
+            .cart-sidebar { width: 280px; }
+            .sidebar { width: 200px; }
+        }
+        
+        @media (max-width: 768px) {
+            .main-container { flex-direction: column; }
+            .sidebar { width: 100%; max-height: 200px; }
+            .products-section { padding: 16px; }
+            .cart-sidebar { width: 100%; max-height: 300px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <div class="navbar">
+        <div class="nav-left" style="display: flex; gap: 16px; align-items: center;">
+            <a href="/" class="nav-link">← Dashboard</a>
+            <a href="/shop.html" class="nav-link active">🛒 Shop</a>
+            <a href="/upload-supplier.html" class="nav-link" style="color: #10B981;">📤 Upload</a>
+        </div>
+        <div class="search-bar">
+            <input 
+                type="text" 
+                id="searchInput" 
+                class="search-input" 
+                placeholder="Search products... (potatoes, milk, etc.)"
+            >
+        </div>
+        <div class="cart-icon" onclick="toggleCart()">
+            🛒
+            <div class="cart-count" id="cartCount">0</div>
+        </div>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="main-container">
+        <!-- Left Sidebar: Filters -->
+        <div class="sidebar">
+            <div class="filter-section">
+                <div class="filter-title">Category</div>
+                <div class="filter-item">
+                    <input type="checkbox" id="cat-produce" class="filter-checkbox" checked onchange="applyFilters()">
+                    <label for="cat-produce" class="filter-label">Produce</label>
+                </div>
+                <div class="filter-item">
+                    <input type="checkbox" id="cat-dairy" class="filter-checkbox" checked onchange="applyFilters()">
+                    <label for="cat-dairy" class="filter-label">Dairy</label>
+                </div>
+                <div class="filter-item">
+                    <input type="checkbox" id="cat-beverages" class="filter-checkbox" checked onchange="applyFilters()">
+                    <label for="cat-beverages" class="filter-label">Beverages</label>
+                </div>
+                <div class="filter-item">
+                    <input type="checkbox" id="cat-dry" class="filter-checkbox" checked onchange="applyFilters()">
+                    <label for="cat-dry" class="filter-label">Dry Goods</label>
+                </div>
+                <div class="filter-item">
+                    <input type="checkbox" id="cat-frozen" class="filter-checkbox" checked onchange="applyFilters()">
+                    <label for="cat-frozen" class="filter-label">Frozen</label>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">Supplier</div>
+                <div id="supplierFilters"></div>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">Price Range</div>
+                <input type="range" id="priceRange" class="price-slider" min="0" max="1000" onchange="applyFilters()">
+                <div class="price-range-display">R0 - R<span id="priceDisplay">1000</span></div>
+            </div>
+        </div>
+
+        <!-- Center: Products -->
+        <div class="products-section">
+            <div class="products-header">
+                <h2 id="productsTitle">All Products</h2>
+                <div class="products-count" id="productsCount">Loading...</div>
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+
+        <!-- Right Sidebar: Cart -->
+        <div class="cart-sidebar">
+            <div class="cart-header">Your Cart</div>
+            <div class="cart-items" id="cartItems">
+                <div class="empty-cart">Your cart is empty</div>
+            </div>
+            <div class="cart-summary" id="cartSummary" style="display: none;">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">R0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Tax (10%):</span>
+                    <span id="tax">R0.00</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span id="total">R0.00</span>
+                </div>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn" disabled onclick="checkout()">
+                Place Order
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Mock Products Data - Multiple suppliers per product
+        const products = [
+            // POTATOES - 3 suppliers, different sizes & prices
+            { id: 1, name: 'Potatoes (10kg)', supplier: 'Fresh Produce Co', category: 'Produce', price: 180, icon: '🥔' },
+            { id: 2, name: 'Potatoes (20kg)', supplier: 'Metro Wholesale', category: 'Produce', price: 320, icon: '🥔' },
+            { id: 3, name: 'Potatoes (5kg)', supplier: 'Dairy Fresh', category: 'Produce', price: 95, icon: '🥔' },
+            
+            // TOMATOES - 3 suppliers
+            { id: 4, name: 'Tomatoes (5kg)', supplier: 'Fresh Produce Co', category: 'Produce', price: 120, icon: '🍅' },
+            { id: 5, name: 'Tomatoes (10kg)', supplier: 'Metro Wholesale', category: 'Produce', price: 215, icon: '🍅' },
+            { id: 6, name: 'Tomatoes (3kg)', supplier: 'ABC Beverages', category: 'Produce', price: 75, icon: '🍅' },
+            
+            // CARROTS - 2 suppliers
+            { id: 7, name: 'Carrots (5kg)', supplier: 'Metro Wholesale', category: 'Produce', price: 95, icon: '🥕' },
+            { id: 8, name: 'Carrots (10kg)', supplier: 'Fresh Produce Co', category: 'Produce', price: 170, icon: '🥕' },
+            
+            // ONIONS - 3 suppliers
+            { id: 9, name: 'Onions (10kg)', supplier: 'Metro Wholesale', category: 'Produce', price: 140, icon: '🧅' },
+            { id: 10, name: 'Onions (5kg)', supplier: 'Fresh Produce Co', category: 'Produce', price: 75, icon: '🧅' },
+            { id: 11, name: 'Onions (20kg)', supplier: 'ABC Beverages', category: 'Produce', price: 260, icon: '🧅' },
+            
+            // LETTUCE - 2 suppliers
+            { id: 12, name: 'Lettuce (Head)', supplier: 'Fresh Produce Co', category: 'Produce', price: 35, icon: '🥬' },
+            { id: 13, name: 'Lettuce (12 Heads)', supplier: 'Metro Wholesale', category: 'Produce', price: 380, icon: '🥬' },
+            
+            // MILK - 3 suppliers
+            { id: 14, name: 'Milk (2L)', supplier: 'Dairy Fresh', category: 'Dairy', price: 45, icon: '🥛' },
+            { id: 15, name: 'Milk (1L)', supplier: 'Fresh Produce Co', category: 'Dairy', price: 28, icon: '🥛' },
+            { id: 16, name: 'Milk (5L)', supplier: 'ABC Beverages', category: 'Dairy', price: 110, icon: '🥛' },
+            
+            // CHEESE - 2 suppliers
+            { id: 17, name: 'Cheese (1kg)', supplier: 'Dairy Fresh', category: 'Dairy', price: 220, icon: '🧀' },
+            { id: 18, name: 'Cheese (500g)', supplier: 'Metro Wholesale', category: 'Dairy', price: 115, icon: '🧀' },
+            
+            // BUTTER - 3 suppliers
+            { id: 19, name: 'Butter (500g)', supplier: 'ABC Beverages', category: 'Dairy', price: 85, icon: '🧈' },
+            { id: 20, name: 'Butter (250g)', supplier: 'Dairy Fresh', category: 'Dairy', price: 45, icon: '🧈' },
+            { id: 21, name: 'Butter (1kg)', supplier: 'Fresh Produce Co', category: 'Dairy', price: 165, icon: '🧈' },
+            
+            // EGGS - 2 suppliers
+            { id: 22, name: 'Eggs (30)', supplier: 'Dairy Fresh', category: 'Dairy', price: 120, icon: '🥚' },
+            { id: 23, name: 'Eggs (12)', supplier: 'Fresh Produce Co', category: 'Dairy', price: 55, icon: '🥚' },
+            
+            // ORANGE JUICE - 3 suppliers
+            { id: 24, name: 'Orange Juice (2L)', supplier: 'ABC Beverages', category: 'Beverages', price: 65, icon: '🧃' },
+            { id: 25, name: 'Orange Juice (1L)', supplier: 'Dairy Fresh', category: 'Beverages', price: 38, icon: '🧃' },
+            { id: 26, name: 'Orange Juice (5L)', supplier: 'Metro Wholesale', category: 'Beverages', price: 145, icon: '🧃' },
+            
+            // COFFEE - 3 suppliers
+            { id: 27, name: 'Coffee (1kg)', supplier: 'Metro Wholesale', category: 'Beverages', price: 180, icon: '☕' },
+            { id: 28, name: 'Coffee (500g)', supplier: 'ABC Beverages', category: 'Beverages', price: 95, icon: '☕' },
+            { id: 29, name: 'Coffee (2kg)', supplier: 'Fresh Produce Co', category: 'Beverages', price: 340, icon: '☕' },
+            
+            // RICE - 2 suppliers
+            { id: 30, name: 'Rice (5kg)', supplier: 'Fresh Produce Co', category: 'Dry Goods', price: 145, icon: '🍚' },
+            { id: 31, name: 'Rice (10kg)', supplier: 'Metro Wholesale', category: 'Dry Goods', price: 280, icon: '🍚' },
+            
+            // PASTA - 3 suppliers
+            { id: 32, name: 'Pasta (2kg)', supplier: 'Metro Wholesale', category: 'Dry Goods', price: 95, icon: '🍝' },
+            { id: 33, name: 'Pasta (1kg)', supplier: 'Fresh Produce Co', category: 'Dry Goods', price: 52, icon: '🍝' },
+            { id: 34, name: 'Pasta (5kg)', supplier: 'ABC Beverages', category: 'Dry Goods', price: 220, icon: '🍝' },
+            
+            // CHICKEN - 2 suppliers
+            { id: 35, name: 'Chicken Breast (2kg)', supplier: 'Dairy Fresh', category: 'Frozen', price: 320, icon: '🍗' },
+            { id: 36, name: 'Chicken Breast (5kg)', supplier: 'ABC Beverages', category: 'Frozen', price: 750, icon: '🍗' },
+            
+            // FISH - 3 suppliers
+            { id: 37, name: 'Fish Fillet (1kg)', supplier: 'ABC Beverages', category: 'Frozen', price: 280, icon: '🐟' },
+            { id: 38, name: 'Fish Fillet (500g)', supplier: 'Dairy Fresh', category: 'Frozen', price: 150, icon: '🐟' },
+            { id: 39, name: 'Fish Fillet (2kg)', supplier: 'Metro Wholesale', category: 'Frozen', price: 520, icon: '🐟' },
+        ];
+
+        // Mock Suppliers
+        const suppliers = [
+            { id: 1, name: 'Fresh Produce Co' },
+            { id: 2, name: 'Metro Wholesale' },
+            { id: 3, name: 'Dairy Fresh' },
+            { id: 4, name: 'ABC Beverages' },
+        ];
+
+        let cart = [];
+        let allProducts = [...products];
+
+        // Initialize
+        function init() {
+            renderSupplierFilters();
+            renderProducts(allProducts);
+            updateCartUI();
+        }
+
+        function renderSupplierFilters() {
+            const container = document.getElementById('supplierFilters');
+            container.innerHTML = suppliers.map(s => `
+                <div class="filter-item">
+                    <input type="checkbox" id="sup-${s.id}" class="filter-checkbox" checked onchange="applyFilters()">
+                    <label for="sup-${s.id}" class="filter-label">${s.name}</label>
+                </div>
+            `).join('');
+        }
+
+        function renderProducts(productsToRender) {
+            const grid = document.getElementById('productsGrid');
+            const count = document.getElementById('productsCount');
+            
+            count.textContent = `${productsToRender.length} products found`;
+            
+            grid.innerHTML = productsToRender.map(p => `
+                <div class="product-card">
+                    <div class="product-image">${p.icon}</div>
+                    <div class="product-name">${p.name}</div>
+                    <div class="product-supplier">${p.supplier}</div>
+                    <div class="product-price">R${p.price}</div>
+                    <button class="add-to-cart-btn" onclick="addToCart(${p.id})">
+                        Add to Cart
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(productId) {
+            const product = allProducts.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartSummary = document.getElementById('cartSummary');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            
+            cartCount.textContent = cart.length;
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="empty-cart">Your cart is empty</div>';
+                cartSummary.style.display = 'none';
+                checkoutBtn.disabled = true;
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-supplier">${item.supplier}</div>
+                            <div class="cart-item-price">R${(item.price * item.quantity).toFixed(2)}</div>
+                        </div>
+                        <button class="cart-item-remove" onclick="removeFromCart(${item.id})">×</button>
+                    </div>
+                `).join('');
+                cartSummary.style.display = 'block';
+                checkoutBtn.disabled = false;
+                
+                const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                const tax = subtotal * 0.1;
+                const total = subtotal + tax;
+                
+                document.getElementById('subtotal').textContent = `R${subtotal.toFixed(2)}`;
+                document.getElementById('tax').textContent = `R${tax.toFixed(2)}`;
+                document.getElementById('total').textContent = `R${total.toFixed(2)}`;
+            }
+        }
+
+        function applyFilters() {
+            // Get selected categories
+            const categories = [];
+            if (document.getElementById('cat-produce').checked) categories.push('Produce');
+            if (document.getElementById('cat-dairy').checked) categories.push('Dairy');
+            if (document.getElementById('cat-beverages').checked) categories.push('Beverages');
+            if (document.getElementById('cat-dry').checked) categories.push('Dry Goods');
+            if (document.getElementById('cat-frozen').checked) categories.push('Frozen');
+            
+            // Get selected suppliers
+            const selectedSuppliers = suppliers
+                .filter(s => document.getElementById(`sup-${s.id}`).checked)
+                .map(s => s.name);
+            
+            const maxPrice = parseInt(document.getElementById('priceRange').value);
+            document.getElementById('priceDisplay').textContent = maxPrice;
+            
+            // Filter products
+            allProducts = products.filter(p => 
+                categories.includes(p.category) &&
+                selectedSuppliers.includes(p.supplier) &&
+                p.price <= maxPrice
+            );
+            
+            renderProducts(allProducts);
+        }
+
+        function checkout() {
+            if (cart.length === 0) return;
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const suppliers = [...new Set(cart.map(item => item.supplier))];
+            
+            // Simulate sending emails
+            let message = '📧 Emails sent to:\n\n';
+            suppliers.forEach(supplier => {
+                const supplierItems = cart.filter(item => item.supplier === supplier);
+                message += `✉️ ${supplier}:\n`;
+                supplierItems.forEach(item => {
+                    message += `   • ${item.name} x${item.quantity} = R${(item.price * item.quantity).toFixed(2)}\n`;
+                });
+                message += '\n';
+            });
+            
+            message += `\n💰 Total: R${total.toFixed(2)}\n\nSupplier will invoice payment based on existing relationship.`;
+            
+            alert(message);
+            cart = [];
+            updateCartUI();
+        }
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const query = e.target.value.toLowerCase();
+            if (query === '') {
+                allProducts = [...products];
+            } else {
+                allProducts = products.filter(p => 
+                    p.name.toLowerCase().includes(query) ||
+                    p.supplier.toLowerCase().includes(query) ||
+                    p.category.toLowerCase().includes(query)
+                );
+            }
+            renderProducts(allProducts);
+        });
+
+        // Initialize page
+        init();
+    </script>
+</body>
+</html>
