@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - HosProcure</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: #0F172A;
+            color: #F1F5F9;
+        }
+        
+        .navbar {
+            background-color: #1E293B;
+            border-bottom: 1px solid #334155;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: #94A3B8;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: #10B981;
+            background-color: rgba(16, 185, 129, 0.1);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+        
+        h1 { font-size: 32px; font-weight: 700; margin-bottom: 24px; }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #1E293B;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        thead {
+            background-color: #0F172A;
+        }
+        
+        th {
+            padding: 16px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 700;
+            color: #94A3B8;
+            border-bottom: 1px solid #334155;
+        }
+        
+        td {
+            padding: 16px;
+            border-bottom: 1px solid #334155;
+            font-size: 13px;
+        }
+        
+        tr:hover {
+            background-color: #334155;
+        }
+        
+        .product-icon {
+            font-size: 24px;
+            margin-right: 8px;
+        }
+        
+        .stock-high {
+            color: #10B981;
+            font-weight: 600;
+        }
+        
+        .stock-medium {
+            color: #F59E0B;
+            font-weight: 600;
+        }
+        
+        .stock-low {
+            color: #EF4444;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div style="display: flex; gap: 24px;">
+            <a href="/" class="nav-link">← Dashboard</a>
+            <a href="/shop.html" class="nav-link">🛒 Shop</a>
+            <a href="/upload-supplier.html" class="nav-link" style="color: #10B981;">📤 Upload</a>
+        </div>
+        <div style="font-weight: 700;">Products</div>
+    </div>
+
+    <div class="container">
+        <h1>Active Products (384)</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Supplier</th>
+                    <th>Stock Level</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="product-icon">🥔</span> Potatoes (10kg)</td>
+                    <td>Produce</td>
+                    <td>Fresh Produce Co</td>
+                    <td><span class="stock-high">45 units</span></td>
+                    <td>R180</td>
+                </tr>
+                <tr>
+                    <td><span class="product-icon">🍅</span> Tomatoes (5kg)</td>
+                    <td>Produce</td>
+                    <td>Fresh Produce Co</td>
+                    <td><span class="stock-high">30 units</span></td>
+                    <td>R120</td>
+                </tr>
+                <tr>
+                    <td><span class="product-icon">🥕</span> Carrots (5kg)</td>
+                    <td>Produce</td>
+                    <td>Metro Wholesale</td>
+                    <td><span class="stock-high">50 units</span></td>
+                    <td>R95</td>
+                </tr>
+                <tr>
+                    <td><span class="product-icon">🥛</span> Milk (2L)</td>
+                    <td>Dairy</td>
+                    <td>Dairy Fresh</td>
+                    <td><span class="stock-high">100 units</span></td>
+                    <td>R45</td>
+                </tr>
+                <tr>
+                    <td><span class="product-icon">🧀</span> Cheese (1kg)</td>
+                    <td>Dairy</td>
+                    <td>Dairy Fresh</td>
+                    <td><span class="stock-medium">25 units</span></td>
+                    <td>R220</td>
+                </tr>
+                <tr>
+                    <td><span class="product-icon">🧈</span> Butter (500g)</td>
+                    <td>Dairy</td>
+                    <td>ABC Beverages</td>
+                    <td><span class="stock-low">15 units</span></td>
+                    <td>R85</td>
+                </tr>
+                <tr>
+                    <td><span class="product-icon">🧃</span> Orange Juice (2L)</td>
+                    <td>Beverages</td>
+                    <td>ABC Beverages</td>
+                    <td><span class="stock-high">60 units</span></td>
+                    <td>R65</td>
+                </tr>
+                <tr>
+                    <td><span class="product-icon">☕</span> Coffee (1kg)</td>
+                    <td>Beverages</td>
+                    <td>Metro Wholesale</td>
+                    <td><span class="stock-high">40 units</span></td>
+                    <td>R180</td>
+                </tr>
+                <tr>
+                    <td><span class="product-icon">🍚</span> Rice (5kg)</td>
+                    <td>Dry Goods</td>
+                    <td>Fresh Produce Co</td>
+                    <td><span class="stock-high">80 units</span></td>
+                    <td>R145</td>
+                </tr>
+                <tr>
+                    <td><span class="product-icon">🍝</span> Pasta (2kg)</td>
+                    <td>Dry Goods</td>
+                    <td>Metro Wholesale</td>
+                    <td><span class="stock-high">70 units</span></td>
+                    <td>R95</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

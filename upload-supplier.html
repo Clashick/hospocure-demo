@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Supplier - HosProcure</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: #0F172A;
+            color: #F1F5F9;
+        }
+        
+        .navbar {
+            background-color: #1E293B;
+            border-bottom: 1px solid #334155;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: #94A3B8;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: #10B981;
+            background-color: rgba(16, 185, 129, 0.1);
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        h1 { font-size: 32px; font-weight: 700; margin-bottom: 32px; }
+        h2 { font-size: 20px; font-weight: 700; margin-bottom: 20px; color: #10B981; }
+        
+        /* Upload Section */
+        .upload-area {
+            background-color: #1E293B;
+            border: 2px dashed #334155;
+            border-radius: 12px;
+            padding: 48px 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .upload-area:hover {
+            border-color: #10B981;
+            background-color: rgba(16, 185, 129, 0.05);
+        }
+        
+        .upload-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+        
+        .upload-text {
+            color: #CBD5E1;
+            margin-bottom: 8px;
+        }
+        
+        .upload-subtext {
+            color: #94A3B8;
+            font-size: 13px;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .info-boxes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-top: 32px;
+        }
+        
+        .info-box {
+            background-color: #1E293B;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 16px;
+        }
+        
+        .info-box h3 {
+            color: #10B981;
+            font-size: 13px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        
+        .info-box p {
+            font-size: 13px;
+            color: #CBD5E1;
+            line-height: 1.6;
+        }
+        
+        /* Supplier Info Section */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #CBD5E1;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: #0F172A;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: #F1F5F9;
+            font-size: 13px;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #10B981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        
+        /* Products Table */
+        .products-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: #1E293B;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .products-table thead {
+            background-color: #0F172A;
+        }
+        
+        .products-table th {
+            padding: 12px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 700;
+            color: #94A3B8;
+            border-bottom: 1px solid #334155;
+        }
+        
+        .products-table td {
+            padding: 12px;
+            border-bottom: 1px solid #334155;
+            font-size: 13px;
+        }
+        
+        .products-table input {
+            width: 100%;
+            padding: 6px;
+            background-color: #0F172A;
+            border: 1px solid #334155;
+            border-radius: 4px;
+            color: #F1F5F9;
+            font-size: 12px;
+        }
+        
+        .products-table input:focus {
+            outline: none;
+            border-color: #10B981;
+        }
+        
+        .delete-btn {
+            background-color: #EF4444;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background-color 0.2s;
+        }
+        
+        .delete-btn:hover {
+            background-color: #DC2626;
+        }
+        
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary {
+            background-color: #10B981;
+            color: #0F172A;
+        }
+        
+        .btn-primary:hover {
+            background-color: #059669;
+        }
+        
+        .btn-secondary {
+            background-color: #475569;
+            color: #F1F5F9;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #64748B;
+        }
+        
+        .btn:disabled {
+            background-color: #64748B;
+            cursor: not-allowed;
+        }
+        
+        .success-message {
+            background-color: rgba(16, 185, 129, 0.1);
+            border: 1px solid #10B981;
+            color: #86EFAC;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .success-message.show {
+            display: block;
+        }
+        
+        .add-product-btn {
+            background-color: #1E293B;
+            color: #10B981;
+            border: 1px solid #10B981;
+            padding: 8px 16px;
+            margin-top: 12px;
+        }
+        
+        .add-product-btn:hover {
+            background-color: rgba(16, 185, 129, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div style="display: flex; gap: 24px;">
+            <a href="/" class="nav-link">← Dashboard</a>
+            <a href="/shop.html" class="nav-link">🛒 Shop</a>
+        </div>
+        <div style="font-weight: 700;">Upload Supplier</div>
+    </div>
+
+    <div class="container">
+        <!-- Step 1: Upload File -->
+        <div id="uploadSection" class="section active">
+            <h1>📤 Upload Supplier Price List</h1>
+            
+            <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                <div class="upload-icon">📄</div>
+                <div class="upload-text">Click to upload or drag and drop</div>
+                <div class="upload-subtext">PDF, Excel, CSV, or Image (OCR will extract data)</div>
+            </div>
+            
+            <input type="file" id="fileInput" class="file-input" accept=".pdf,.xlsx,.csv,.jpg,.png,.jpeg" onchange="handleFileUpload(event)">
+            
+            <div class="info-boxes">
+                <div class="info-box">
+                    <h3>📋 What We Support</h3>
+                    <p>PDF invoices, Excel price lists, CSV files, or photos of price lists. Our OCR + LLM extracts product names, quantities, and prices automatically.</p>
+                </div>
+                <div class="info-box">
+                    <h3>✨ Powered By</h3>
+                    <p>PaddleOCR (98% accuracy) + Llama 2 LLM for intelligent data extraction. Zero cost, open-source, running locally.</p>
+                </div>
+                <div class="info-box">
+                    <h3>✏️ Human Review</h3>
+                    <p>You can edit extracted data before saving. We show you what OCR found so you can fix any errors.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2: Review & Edit -->
+        <div id="reviewSection" class="section">
+            <h1>✏️ Review & Edit Extracted Data</h1>
+            
+            <div class="success-message" id="successMessage">
+                ✅ File processed! Review the supplier info and products below, then save.
+            </div>
+            
+            <h2>Supplier Information</h2>
+            
+            <div class="form-group">
+                <label>Supplier Name</label>
+                <input type="text" id="supplierName" placeholder="e.g., Fresh Produce Co" required>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Contact Email</label>
+                    <input type="email" id="supplierEmail" placeholder="orders@supplier.co.za" required>
+                </div>
+                <div class="form-group">
+                    <label>Contact Phone</label>
+                    <input type="tel" id="supplierPhone" placeholder="(021) 555-0123" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Location/Address</label>
+                <textarea id="supplierAddress" placeholder="123 Street, City, Province" rows="2"></textarea>
+            </div>
+            
+            <h2>Extracted Products</h2>
+            <p style="color: #94A3B8; margin-bottom: 16px;">Edit any incorrect data before saving. Delete rows you don't need.</p>
+            
+            <table class="products-table">
+                <thead>
+                    <tr>
+                        <th>Product Name</th>
+                        <th>Size/Quantity</th>
+                        <th>Price (R)</th>
+                        <th>Category</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="productsBody">
+                </tbody>
+            </table>
+            
+            <button class="btn add-product-btn" onclick="addProductRow()">+ Add Product</button>
+            
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="saveSupplier()">💾 Save Supplier & Products</button>
+                <button class="btn btn-secondary" onclick="goBack()">← Back</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mock OCR/LLM Results - In production, this would call PaddleOCR + Llama 2
+        function mockOCRExtraction() {
+            return {
+                supplier: {
+                    name: 'Premium Produce Imports',
+                    email: 'orders@premiumproducze.co.za',
+                    phone: '(021) 555-9876',
+                    address: '789 Import Centre, Paarden Eiland, Cape Town'
+                },
+                products: [
+                    { name: 'Potatoes', size: '25kg Bag', price: 450, category: 'Produce' },
+                    { name: 'Sweet Potatoes', size: '15kg Bag', price: 380, category: 'Produce' },
+                    { name: 'Carrots', size: '20kg Box', price: 320, category: 'Produce' },
+                    { name: 'Onions', size: '30kg Sack', price: 520, category: 'Produce' },
+                    { name: 'Cabbage', size: '10kg', price: 180, category: 'Produce' },
+                    { name: 'Tomatoes', size: '20kg Box', price: 420, category: 'Produce' },
+                    { name: 'Bell Peppers', size: '15kg', price: 580, category: 'Produce' },
+                    { name: 'Garlic', size: '5kg', price: 340, category: 'Produce' },
+                ]
+            };
+        }
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            console.log('Processing file:', file.name);
+            
+            // Simulate OCR/LLM processing
+            setTimeout(() => {
+                const extractedData = mockOCRExtraction();
+                
+                // Populate form
+                document.getElementById('supplierName').value = extractedData.supplier.name;
+                document.getElementById('supplierEmail').value = extractedData.supplier.email;
+                document.getElementById('supplierPhone').value = extractedData.supplier.phone;
+                document.getElementById('supplierAddress').value = extractedData.supplier.address;
+                
+                // Populate products table
+                populateProductsTable(extractedData.products);
+                
+                // Switch sections
+                document.getElementById('uploadSection').classList.remove('active');
+                document.getElementById('reviewSection').classList.add('active');
+                document.getElementById('successMessage').classList.add('show');
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            }, 800);
+        }
+
+        function populateProductsTable(products) {
+            const tbody = document.getElementById('productsBody');
+            tbody.innerHTML = products.map((p, idx) => `
+                <tr>
+                    <td><input type="text" value="${p.name}" data-field="name" data-row="${idx}"></td>
+                    <td><input type="text" value="${p.size}" data-field="size" data-row="${idx}"></td>
+                    <td><input type="number" value="${p.price}" data-field="price" data-row="${idx}"></td>
+                    <td><input type="text" value="${p.category}" data-field="category" data-row="${idx}"></td>
+                    <td><button class="delete-btn" onclick="deleteProductRow(${idx})">Delete</button></td>
+                </tr>
+            `).join('');
+        }
+
+        function addProductRow() {
+            const tbody = document.getElementById('productsBody');
+            const rowCount = tbody.rows.length;
+            
+            const newRow = tbody.insertRow();
+            newRow.innerHTML = `
+                <td><input type="text" value="New Product" data-field="name"></td>
+                <td><input type="text" value="1 unit" data-field="size"></td>
+                <td><input type="number" value="0" data-field="price"></td>
+                <td><input type="text" value="Produce" data-field="category"></td>
+                <td><button class="delete-btn" onclick="this.closest('tr').remove()">Delete</button></td>
+            `;
+        }
+
+        function deleteProductRow(idx) {
+            const tbody = document.getElementById('productsBody');
+            if (tbody.rows[idx]) {
+                tbody.rows[idx].remove();
+            }
+        }
+
+        function saveSupplier() {
+            const supplierName = document.getElementById('supplierName').value;
+            const supplierEmail = document.getElementById('supplierEmail').value;
+            const supplierPhone = document.getElementById('supplierPhone').value;
+            const supplierAddress = document.getElementById('supplierAddress').value;
+            
+            if (!supplierName || !supplierEmail || !supplierPhone) {
+                alert('Please fill in all required supplier fields');
+                return;
+            }
+            
+            // Extract products from table
+            const products = [];
+            const tbody = document.getElementById('productsBody');
+            for (let row of tbody.rows) {
+                const inputs = row.querySelectorAll('input');
+                if (inputs[0].value.trim()) {
+                    products.push({
+                        name: inputs[0].value,
+                        size: inputs[1].value,
+                        price: parseFloat(inputs[2].value),
+                        category: inputs[3].value
+                    });
+                }
+            }
+            
+            if (products.length === 0) {
+                alert('Please add at least one product');
+                return;
+            }
+            
+            // Save to localStorage (in production, would save to database)
+            const suppliers = JSON.parse(localStorage.getItem('suppliers') || '[]');
+            suppliers.push({
+                id: Date.now(),
+                name: supplierName,
+                email: supplierEmail,
+                phone: supplierPhone,
+                address: supplierAddress,
+                products: products,
+                createdAt: new Date().toISOString()
+            });
+            localStorage.setItem('suppliers', JSON.stringify(suppliers));
+            
+            // Show success
+            alert(`✅ Supplier "${supplierName}" saved successfully with ${products.length} products!\n\nThese products are now available in the Shop.`);
+            
+            // Reset and go back
+            setTimeout(() => {
+                location.href = '/shop.html';
+            }, 1500);
+        }
+
+        function goBack() {
+            document.getElementById('reviewSection').classList.remove('active');
+            document.getElementById('uploadSection').classList.add('active');
+            document.getElementById('fileInput').value = '';
+        }
+    </script>
+</body>
+</html>

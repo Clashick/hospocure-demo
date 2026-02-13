@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spending - HosProcure</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: #0F172A;
+            color: #F1F5F9;
+        }
+        
+        .navbar {
+            background-color: #1E293B;
+            border-bottom: 1px solid #334155;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: #94A3B8;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: #10B981;
+            background-color: rgba(16, 185, 129, 0.1);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+        
+        h1 { font-size: 32px; font-weight: 700; margin-bottom: 32px; }
+        
+        .spending-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .spending-card {
+            background-color: #1E293B;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 20px;
+        }
+        
+        .spending-card h3 {
+            font-size: 13px;
+            color: #94A3B8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .spending-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #10B981;
+        }
+        
+        .spending-detail {
+            font-size: 12px;
+            color: #CBD5E1;
+            margin-top: 8px;
+        }
+        
+        .breakdown-section {
+            background-color: #1E293B;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 24px;
+        }
+        
+        .breakdown-section h2 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #F1F5F9;
+        }
+        
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #334155;
+        }
+        
+        .breakdown-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .breakdown-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #F1F5F9;
+        }
+        
+        .breakdown-amount {
+            font-size: 16px;
+            font-weight: 700;
+            color: #10B981;
+        }
+        
+        .breakdown-percentage {
+            font-size: 12px;
+            color: #94A3B8;
+            margin-left: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div style="display: flex; gap: 24px;">
+            <a href="/" class="nav-link">← Dashboard</a>
+            <a href="/shop.html" class="nav-link">🛒 Shop</a>
+            <a href="/upload-supplier.html" class="nav-link" style="color: #10B981;">📤 Upload</a>
+        </div>
+        <div style="font-weight: 700;">Spending</div>
+    </div>
+
+    <div class="container">
+        <h1>Monthly Spending Analysis</h1>
+        
+        <div class="spending-grid">
+            <div class="spending-card">
+                <h3>This Month</h3>
+                <div class="spending-value">R45,230</div>
+                <div class="spending-detail">Up 12% from last month</div>
+            </div>
+            <div class="spending-card">
+                <h3>Last Month</h3>
+                <div class="spending-value">R40,385</div>
+                <div class="spending-detail">Previous period</div>
+            </div>
+            <div class="spending-card">
+                <h3>Year to Date</h3>
+                <div class="spending-value">R85,615</div>
+                <div class="spending-detail">2 months total</div>
+            </div>
+            <div class="spending-card">
+                <h3>Average Order</h3>
+                <div class="spending-value">R2,240</div>
+                <div class="spending-detail">Per order value</div>
+            </div>
+        </div>
+
+        <div class="breakdown-section">
+            <h2>Spending by Supplier</h2>
+            <div class="breakdown-item">
+                <div>
+                    <div class="breakdown-name">Fresh Produce Co</div>
+                </div>
+                <div style="text-align: right;">
+                    <div class="breakdown-amount">R15,420 <span class="breakdown-percentage">(34%)</span></div>
+                </div>
+            </div>
+            <div class="breakdown-item">
+                <div>
+                    <div class="breakdown-name">Metro Wholesale</div>
+                </div>
+                <div style="text-align: right;">
+                    <div class="breakdown-amount">R12,350 <span class="breakdown-percentage">(27%)</span></div>
+                </div>
+            </div>
+            <div class="breakdown-item">
+                <div>
+                    <div class="breakdown-name">ABC Beverages</div>
+                </div>
+                <div style="text-align: right;">
+                    <div class="breakdown-amount">R10,240 <span class="breakdown-percentage">(23%)</span></div>
+                </div>
+            </div>
+            <div class="breakdown-item">
+                <div>
+                    <div class="breakdown-name">Dairy Fresh</div>
+                </div>
+                <div style="text-align: right;">
+                    <div class="breakdown-amount">R7,220 <span class="breakdown-percentage">(16%)</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="breakdown-section" style="margin-top: 24px;">
+            <h2>Spending by Category</h2>
+            <div class="breakdown-item">
+                <div>
+                    <div class="breakdown-name">Produce</div>
+                </div>
+                <div style="text-align: right;">
+                    <div class="breakdown-amount">R16,590 <span class="breakdown-percentage">(37%)</span></div>
+                </div>
+            </div>
+            <div class="breakdown-item">
+                <div>
+                    <div class="breakdown-name">Dairy & Eggs</div>
+                </div>
+                <div style="text-align: right;">
+                    <div class="breakdown-amount">R10,800 <span class="breakdown-percentage">(24%)</span></div>
+                </div>
+            </div>
+            <div class="breakdown-item">
+                <div>
+                    <div class="breakdown-name">Beverages</div>
+                </div>
+                <div style="text-align: right;">
+                    <div class="breakdown-amount">R9,320 <span class="breakdown-percentage">(21%)</span></div>
+                </div>
+            </div>
+            <div class="breakdown-item">
+                <div>
+                    <div class="breakdown-name">Dry Goods & Frozen</div>
+                </div>
+                <div style="text-align: right;">
+                    <div class="breakdown-amount">R8,520 <span class="breakdown-percentage">(18%)</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
